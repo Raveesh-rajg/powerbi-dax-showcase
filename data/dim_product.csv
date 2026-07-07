@@ -1,0 +1,201 @@
+product_id,product_name,category,subcategory,unit_price,unit_cost
+P0001,Electronics Item 001,Electronics,Electronics - Line 1,107.8,69.08
+P0002,Home Item 002,Home & Kitchen,Home & Kitchen - Line 2,42.58,26.49
+P0003,Apparel Item 003,Apparel,Apparel - Line 3,27.07,16.71
+P0004,Sports Item 004,Sports,Sports - Line 4,189.81,122.25
+P0005,Beauty Item 005,Beauty,Beauty - Line 1,51.92,29.73
+P0006,Electronics Item 006,Electronics,Electronics - Line 2,221.53,116.69
+P0007,Home Item 007,Home & Kitchen,Home & Kitchen - Line 3,16.49,10.46
+P0008,Apparel Item 008,Apparel,Apparel - Line 4,28.55,19.33
+P0009,Sports Item 009,Sports,Sports - Line 1,264.22,138.61
+P0010,Beauty Item 010,Beauty,Beauty - Line 2,7.63,4.93
+P0011,Electronics Item 011,Electronics,Electronics - Line 3,674.18,436.7
+P0012,Home Item 012,Home & Kitchen,Home & Kitchen - Line 4,106.08,55.57
+P0013,Apparel Item 013,Apparel,Apparel - Line 1,43.34,30.06
+P0014,Sports Item 014,Sports,Sports - Line 2,70.33,44.93
+P0015,Beauty Item 015,Beauty,Beauty - Line 3,30.87,19.31
+P0016,Electronics Item 016,Electronics,Electronics - Line 4,792.76,388.77
+P0017,Home Item 017,Home & Kitchen,Home & Kitchen - Line 1,83.39,51.89
+P0018,Apparel Item 018,Apparel,Apparel - Line 2,111.09,59.98
+P0019,Sports Item 019,Sports,Sports - Line 3,211.63,141.02
+P0020,Beauty Item 020,Beauty,Beauty - Line 4,75.8,42.19
+P0021,Electronics Item 021,Electronics,Electronics - Line 1,287.89,173.58
+P0022,Home Item 022,Home & Kitchen,Home & Kitchen - Line 2,195.77,99.81
+P0023,Apparel Item 023,Apparel,Apparel - Line 3,12.24,6.82
+P0024,Sports Item 024,Sports,Sports - Line 4,120.51,64.71
+P0025,Beauty Item 025,Beauty,Beauty - Line 1,27.75,18.57
+P0026,Electronics Item 026,Electronics,Electronics - Line 2,190.13,112.57
+P0027,Home Item 027,Home & Kitchen,Home & Kitchen - Line 3,222.17,143.79
+P0028,Apparel Item 028,Apparel,Apparel - Line 4,96.26,51.58
+P0029,Sports Item 029,Sports,Sports - Line 1,50.78,32.81
+P0030,Beauty Item 030,Beauty,Beauty - Line 2,39.26,25.83
+P0031,Electronics Item 031,Electronics,Electronics - Line 3,120.51,54.24
+P0032,Home Item 032,Home & Kitchen,Home & Kitchen - Line 4,28.53,14.76
+P0033,Apparel Item 033,Apparel,Apparel - Line 1,116.03,66.16
+P0034,Sports Item 034,Sports,Sports - Line 2,86.56,43.49
+P0035,Beauty Item 035,Beauty,Beauty - Line 3,50.42,25.96
+P0036,Electronics Item 036,Electronics,Electronics - Line 4,565.58,300.0
+P0037,Home Item 037,Home & Kitchen,Home & Kitchen - Line 1,192.68,128.58
+P0038,Apparel Item 038,Apparel,Apparel - Line 2,110.36,57.91
+P0039,Sports Item 039,Sports,Sports - Line 3,191.96,133.96
+P0040,Beauty Item 040,Beauty,Beauty - Line 4,7.98,5.3
+P0041,Electronics Item 041,Electronics,Electronics - Line 1,103.29,57.81
+P0042,Home Item 042,Home & Kitchen,Home & Kitchen - Line 2,79.88,48.4
+P0043,Apparel Item 043,Apparel,Apparel - Line 3,20.04,10.46
+P0044,Sports Item 044,Sports,Sports - Line 4,48.14,32.39
+P0045,Beauty Item 045,Beauty,Beauty - Line 1,10.76,6.63
+P0046,Electronics Item 046,Electronics,Electronics - Line 2,139.72,83.56
+P0047,Home Item 047,Home & Kitchen,Home & Kitchen - Line 3,102.77,50.32
+P0048,Apparel Item 048,Apparel,Apparel - Line 4,38.66,26.85
+P0049,Sports Item 049,Sports,Sports - Line 1,257.55,152.24
+P0050,Beauty Item 050,Beauty,Beauty - Line 2,85.91,45.47
+P0051,Electronics Item 051,Electronics,Electronics - Line 3,384.31,211.17
+P0052,Home Item 052,Home & Kitchen,Home & Kitchen - Line 4,89.76,50.87
+P0053,Apparel Item 053,Apparel,Apparel - Line 1,85.34,46.29
+P0054,Sports Item 054,Sports,Sports - Line 2,256.67,131.29
+P0055,Beauty Item 055,Beauty,Beauty - Line 3,71.08,41.08
+P0056,Electronics Item 056,Electronics,Electronics - Line 4,598.24,303.99
+P0057,Home Item 057,Home & Kitchen,Home & Kitchen - Line 1,205.06,101.14
+P0058,Apparel Item 058,Apparel,Apparel - Line 2,54.62,29.37
+P0059,Sports Item 059,Sports,Sports - Line 3,35.95,18.31
+P0060,Beauty Item 060,Beauty,Beauty - Line 4,69.96,46.39
+P0061,Electronics Item 061,Electronics,Electronics - Line 1,89.83,53.76
+P0062,Home Item 062,Home & Kitchen,Home & Kitchen - Line 2,146.05,83.43
+P0063,Apparel Item 063,Apparel,Apparel - Line 3,73.95,50.76
+P0064,Sports Item 064,Sports,Sports - Line 4,35.67,16.44
+P0065,Beauty Item 065,Beauty,Beauty - Line 1,41.8,25.72
+P0066,Electronics Item 066,Electronics,Electronics - Line 2,399.45,211.37
+P0067,Home Item 067,Home & Kitchen,Home & Kitchen - Line 3,72.78,38.31
+P0068,Apparel Item 068,Apparel,Apparel - Line 4,47.27,26.08
+P0069,Sports Item 069,Sports,Sports - Line 1,86.03,41.71
+P0070,Beauty Item 070,Beauty,Beauty - Line 2,44.57,21.16
+P0071,Electronics Item 071,Electronics,Electronics - Line 3,104.28,48.64
+P0072,Home Item 072,Home & Kitchen,Home & Kitchen - Line 4,65.01,35.79
+P0073,Apparel Item 073,Apparel,Apparel - Line 1,114.1,79.71
+P0074,Sports Item 074,Sports,Sports - Line 2,293.69,190.41
+P0075,Beauty Item 075,Beauty,Beauty - Line 3,34.17,17.39
+P0076,Electronics Item 076,Electronics,Electronics - Line 4,590.71,266.56
+P0077,Home Item 077,Home & Kitchen,Home & Kitchen - Line 1,129.17,79.45
+P0078,Apparel Item 078,Apparel,Apparel - Line 2,112.64,73.51
+P0079,Sports Item 079,Sports,Sports - Line 3,116.46,60.97
+P0080,Beauty Item 080,Beauty,Beauty - Line 4,20.27,10.42
+P0081,Electronics Item 081,Electronics,Electronics - Line 1,514.07,350.34
+P0082,Home Item 082,Home & Kitchen,Home & Kitchen - Line 2,38.31,17.65
+P0083,Apparel Item 083,Apparel,Apparel - Line 3,83.27,47.69
+P0084,Sports Item 084,Sports,Sports - Line 4,280.48,164.03
+P0085,Beauty Item 085,Beauty,Beauty - Line 1,85.54,54.49
+P0086,Electronics Item 086,Electronics,Electronics - Line 2,255.02,128.75
+P0087,Home Item 087,Home & Kitchen,Home & Kitchen - Line 3,179.87,96.96
+P0088,Apparel Item 088,Apparel,Apparel - Line 4,88.81,44.18
+P0089,Sports Item 089,Sports,Sports - Line 1,231.34,111.66
+P0090,Beauty Item 090,Beauty,Beauty - Line 2,39.54,24.58
+P0091,Electronics Item 091,Electronics,Electronics - Line 3,718.79,474.42
+P0092,Home Item 092,Home & Kitchen,Home & Kitchen - Line 4,238.89,146.79
+P0093,Apparel Item 093,Apparel,Apparel - Line 1,102.02,48.04
+P0094,Sports Item 094,Sports,Sports - Line 2,171.27,84.61
+P0095,Beauty Item 095,Beauty,Beauty - Line 3,26.01,17.83
+P0096,Electronics Item 096,Electronics,Electronics - Line 4,570.47,317.61
+P0097,Home Item 097,Home & Kitchen,Home & Kitchen - Line 1,36.89,21.17
+P0098,Apparel Item 098,Apparel,Apparel - Line 2,82.31,48.2
+P0099,Sports Item 099,Sports,Sports - Line 3,296.54,184.22
+P0100,Beauty Item 100,Beauty,Beauty - Line 4,54.24,30.83
+P0101,Electronics Item 101,Electronics,Electronics - Line 1,794.65,410.27
+P0102,Home Item 102,Home & Kitchen,Home & Kitchen - Line 2,109.78,75.72
+P0103,Apparel Item 103,Apparel,Apparel - Line 3,86.04,58.91
+P0104,Sports Item 104,Sports,Sports - Line 4,72.64,35.52
+P0105,Beauty Item 105,Beauty,Beauty - Line 1,74.62,41.7
+P0106,Electronics Item 106,Electronics,Electronics - Line 2,122.47,57.25
+P0107,Home Item 107,Home & Kitchen,Home & Kitchen - Line 3,48.92,28.61
+P0108,Apparel Item 108,Apparel,Apparel - Line 4,29.19,17.98
+P0109,Sports Item 109,Sports,Sports - Line 1,220.58,113.01
+P0110,Beauty Item 110,Beauty,Beauty - Line 2,9.92,4.87
+P0111,Electronics Item 111,Electronics,Electronics - Line 3,368.89,227.72
+P0112,Home Item 112,Home & Kitchen,Home & Kitchen - Line 4,102.09,46.25
+P0113,Apparel Item 113,Apparel,Apparel - Line 1,62.33,33.59
+P0114,Sports Item 114,Sports,Sports - Line 2,106.45,53.46
+P0115,Beauty Item 115,Beauty,Beauty - Line 3,17.39,8.76
+P0116,Electronics Item 116,Electronics,Electronics - Line 4,795.78,475.45
+P0117,Home Item 117,Home & Kitchen,Home & Kitchen - Line 1,247.46,133.15
+P0118,Apparel Item 118,Apparel,Apparel - Line 2,27.36,14.26
+P0119,Sports Item 119,Sports,Sports - Line 3,231.46,109.67
+P0120,Beauty Item 120,Beauty,Beauty - Line 4,89.66,41.76
+P0121,Electronics Item 121,Electronics,Electronics - Line 1,556.9,347.97
+P0122,Home Item 122,Home & Kitchen,Home & Kitchen - Line 2,28.01,18.85
+P0123,Apparel Item 123,Apparel,Apparel - Line 3,90.29,45.21
+P0124,Sports Item 124,Sports,Sports - Line 4,153.95,101.68
+P0125,Beauty Item 125,Beauty,Beauty - Line 1,24.53,12.79
+P0126,Electronics Item 126,Electronics,Electronics - Line 2,261.11,119.03
+P0127,Home Item 127,Home & Kitchen,Home & Kitchen - Line 3,56.48,34.28
+P0128,Apparel Item 128,Apparel,Apparel - Line 4,94.68,45.16
+P0129,Sports Item 129,Sports,Sports - Line 1,258.79,138.44
+P0130,Beauty Item 130,Beauty,Beauty - Line 2,31.38,19.66
+P0131,Electronics Item 131,Electronics,Electronics - Line 3,270.57,133.78
+P0132,Home Item 132,Home & Kitchen,Home & Kitchen - Line 4,69.95,46.16
+P0133,Apparel Item 133,Apparel,Apparel - Line 1,102.65,65.05
+P0134,Sports Item 134,Sports,Sports - Line 2,294.19,164.49
+P0135,Beauty Item 135,Beauty,Beauty - Line 3,47.08,32.18
+P0136,Electronics Item 136,Electronics,Electronics - Line 4,450.57,219.36
+P0137,Home Item 137,Home & Kitchen,Home & Kitchen - Line 1,186.02,95.72
+P0138,Apparel Item 138,Apparel,Apparel - Line 2,17.91,8.3
+P0139,Sports Item 139,Sports,Sports - Line 3,153.37,80.29
+P0140,Beauty Item 140,Beauty,Beauty - Line 4,56.73,25.54
+P0141,Electronics Item 141,Electronics,Electronics - Line 1,477.58,294.41
+P0142,Home Item 142,Home & Kitchen,Home & Kitchen - Line 2,162.82,93.25
+P0143,Apparel Item 143,Apparel,Apparel - Line 3,94.56,47.58
+P0144,Sports Item 144,Sports,Sports - Line 4,83.53,47.28
+P0145,Beauty Item 145,Beauty,Beauty - Line 1,40.62,22.69
+P0146,Electronics Item 146,Electronics,Electronics - Line 2,381.61,173.62
+P0147,Home Item 147,Home & Kitchen,Home & Kitchen - Line 3,61.03,40.16
+P0148,Apparel Item 148,Apparel,Apparel - Line 4,29.94,15.51
+P0149,Sports Item 149,Sports,Sports - Line 1,109.96,49.71
+P0150,Beauty Item 150,Beauty,Beauty - Line 2,72.26,43.42
+P0151,Electronics Item 151,Electronics,Electronics - Line 3,175.46,115.28
+P0152,Home Item 152,Home & Kitchen,Home & Kitchen - Line 4,136.78,74.28
+P0153,Apparel Item 153,Apparel,Apparel - Line 1,95.58,64.97
+P0154,Sports Item 154,Sports,Sports - Line 2,131.12,70.07
+P0155,Beauty Item 155,Beauty,Beauty - Line 3,73.74,37.98
+P0156,Electronics Item 156,Electronics,Electronics - Line 4,398.37,238.54
+P0157,Home Item 157,Home & Kitchen,Home & Kitchen - Line 1,246.98,129.56
+P0158,Apparel Item 158,Apparel,Apparel - Line 2,64.03,32.55
+P0159,Sports Item 159,Sports,Sports - Line 3,172.19,79.84
+P0160,Beauty Item 160,Beauty,Beauty - Line 4,9.82,6.18
+P0161,Electronics Item 161,Electronics,Electronics - Line 1,585.2,345.02
+P0162,Home Item 162,Home & Kitchen,Home & Kitchen - Line 2,154.48,83.25
+P0163,Apparel Item 163,Apparel,Apparel - Line 3,93.68,50.3
+P0164,Sports Item 164,Sports,Sports - Line 4,280.02,183.4
+P0165,Beauty Item 165,Beauty,Beauty - Line 1,36.72,22.01
+P0166,Electronics Item 166,Electronics,Electronics - Line 2,555.87,308.64
+P0167,Home Item 167,Home & Kitchen,Home & Kitchen - Line 3,103.53,61.92
+P0168,Apparel Item 168,Apparel,Apparel - Line 4,83.81,52.21
+P0169,Sports Item 169,Sports,Sports - Line 1,196.89,100.95
+P0170,Beauty Item 170,Beauty,Beauty - Line 2,23.54,15.06
+P0171,Electronics Item 171,Electronics,Electronics - Line 3,691.83,326.52
+P0172,Home Item 172,Home & Kitchen,Home & Kitchen - Line 4,165.74,78.63
+P0173,Apparel Item 173,Apparel,Apparel - Line 1,110.93,53.32
+P0174,Sports Item 174,Sports,Sports - Line 2,127.93,78.77
+P0175,Beauty Item 175,Beauty,Beauty - Line 3,67.07,31.55
+P0176,Electronics Item 176,Electronics,Electronics - Line 4,501.23,236.93
+P0177,Home Item 177,Home & Kitchen,Home & Kitchen - Line 1,246.05,120.89
+P0178,Apparel Item 178,Apparel,Apparel - Line 2,54.63,32.35
+P0179,Sports Item 179,Sports,Sports - Line 3,168.45,113.08
+P0180,Beauty Item 180,Beauty,Beauty - Line 4,60.93,35.28
+P0181,Electronics Item 181,Electronics,Electronics - Line 1,397.94,244.43
+P0182,Home Item 182,Home & Kitchen,Home & Kitchen - Line 2,211.31,146.55
+P0183,Apparel Item 183,Apparel,Apparel - Line 3,87.02,51.68
+P0184,Sports Item 184,Sports,Sports - Line 4,18.19,11.81
+P0185,Beauty Item 185,Beauty,Beauty - Line 1,9.48,5.94
+P0186,Electronics Item 186,Electronics,Electronics - Line 2,892.43,490.64
+P0187,Home Item 187,Home & Kitchen,Home & Kitchen - Line 3,186.6,92.81
+P0188,Apparel Item 188,Apparel,Apparel - Line 4,85.19,43.68
+P0189,Sports Item 189,Sports,Sports - Line 1,12.93,8.09
+P0190,Beauty Item 190,Beauty,Beauty - Line 2,18.39,12.52
+P0191,Electronics Item 191,Electronics,Electronics - Line 3,498.26,295.21
+P0192,Home Item 192,Home & Kitchen,Home & Kitchen - Line 4,51.15,30.85
+P0193,Apparel Item 193,Apparel,Apparel - Line 1,54.14,32.82
+P0194,Sports Item 194,Sports,Sports - Line 2,180.01,84.27
+P0195,Beauty Item 195,Beauty,Beauty - Line 3,26.88,12.76
+P0196,Electronics Item 196,Electronics,Electronics - Line 4,768.55,357.56
+P0197,Home Item 197,Home & Kitchen,Home & Kitchen - Line 1,65.86,45.23
+P0198,Apparel Item 198,Apparel,Apparel - Line 2,73.9,41.35
+P0199,Sports Item 199,Sports,Sports - Line 3,179.08,104.53
+P0200,Beauty Item 200,Beauty,Beauty - Line 4,37.28,24.9

@@ -1,0 +1,16 @@
+store_id,store_name,region,opened_date
+S001,Store 01,Northeast,2023-01-01
+S002,Store 02,South,2023-01-01
+S003,Store 03,Midwest,2023-01-01
+S004,Store 04,West,2023-01-01
+S005,Store 05,Northeast,2023-01-01
+S006,Store 06,South,2023-01-01
+S007,Store 07,Midwest,2023-01-01
+S008,Store 08,West,2023-01-01
+S009,Store 09,Northeast,2023-01-01
+S010,Store 10,South,2023-01-01
+S011,Store 11,Midwest,2024-06-01
+S012,Store 12,West,2024-06-01
+S013,Store 13,Northeast,2024-08-01
+S014,Store 14,South,2024-04-01
+S015,Store 15,Midwest,2024-09-01
