@@ -1,4 +1,4 @@
-# Power BI / DAX Showcase — advanced modeling on a purpose-built dataset
+# Executive Revenue Intelligence | Advanced Power BI and DAX
 
 A star-schema retail model (69,868-row sales fact + 2,707-row returns fact,
 200 products, 15 stores over 3 years) with the dataset deliberately shaped
