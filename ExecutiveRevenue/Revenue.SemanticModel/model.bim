@@ -1,0 +1,504 @@
+{
+  "name": "Revenue",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"REPLACE_WITH_ABSOLUTE_DATA_FOLDER\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "dim_product",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "subcategory",
+            "dataType": "string",
+            "sourceColumn": "subcategory",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_price",
+            "dataType": "decimal",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "decimal",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                " Source = Csv.Document(File.Contents(DataFolder & \"/dim_product.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                " Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                " Typed = Table.TransformColumnTypes(Headers,{{\"product_id\", type text},{\"product_name\", type text},{\"category\", type text},{\"subcategory\", type text},{\"unit_price\", Currency.Type},{\"unit_cost\", Currency.Type}},\"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_store",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_name",
+            "dataType": "string",
+            "sourceColumn": "store_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "opened_date",
+            "dataType": "dateTime",
+            "sourceColumn": "opened_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_store",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                " Source = Csv.Document(File.Contents(DataFolder & \"/dim_store.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                " Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                " Typed = Table.TransformColumnTypes(Headers,{{\"store_id\", type text},{\"store_name\", type text},{\"region\", type text},{\"opened_date\", type date}},\"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_sales",
+        "columns": [
+          {
+            "name": "sale_id",
+            "dataType": "int64",
+            "sourceColumn": "sale_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sale_date",
+            "dataType": "dateTime",
+            "sourceColumn": "sale_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_amount",
+            "dataType": "decimal",
+            "sourceColumn": "gross_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discount_amount",
+            "dataType": "decimal",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                " Source = Csv.Document(File.Contents(DataFolder & \"/fact_sales.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                " Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                " Typed = Table.TransformColumnTypes(Headers,{{\"sale_id\", Int64.Type},{\"sale_date\", type date},{\"store_id\", type text},{\"product_id\", type text},{\"customer_id\", type text},{\"quantity\", Int64.Type},{\"gross_amount\", Currency.Type},{\"discount_amount\", Currency.Type}},\"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net Sales",
+            "expression": "SUMX(fact_sales,fact_sales[gross_amount]-fact_sales[discount_amount])",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(fact_sales[sale_id])",
+            "formatString": "#,##0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM(fact_sales[quantity])",
+            "formatString": "#,##0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Total Cost",
+            "expression": "SUMX(fact_sales,fact_sales[quantity]*RELATED(dim_product[unit_cost]))",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Gross Margin",
+            "expression": "[Net Sales]-[Total Cost]",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": "DIVIDE([Gross Margin],[Net Sales])",
+            "formatString": "0.0%",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Refunds",
+            "expression": "SUM(fact_returns[refund_amount])",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Return Rate",
+            "expression": "DIVIDE([Refunds],[Net Sales])",
+            "formatString": "0.0%",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Net Sales After Returns",
+            "expression": "[Net Sales]-[Refunds]",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": "DIVIDE([Net Sales],[Orders])",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Net Sales YTD",
+            "expression": "TOTALYTD([Net Sales],dim_date[Date])",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Time"
+          },
+          {
+            "name": "Net Sales PY",
+            "expression": "CALCULATE([Net Sales],SAMEPERIODLASTYEAR(dim_date[Date]))",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Time"
+          },
+          {
+            "name": "Net Sales YoY %",
+            "expression": "DIVIDE([Net Sales]-[Net Sales PY],[Net Sales PY])",
+            "formatString": "0.0%",
+            "displayFolder": "Time"
+          },
+          {
+            "name": "Net Sales Rolling 12M",
+            "expression": "CALCULATE([Net Sales],DATESINPERIOD(dim_date[Date],MAX(dim_date[Date]),-12,MONTH))",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Same-Store Net Sales YoY %",
+            "expression": "VAR startDate=EDATE(MIN(dim_date[Date]),-12) VAR eligible=FILTER(VALUES(dim_store[store_id]),CALCULATE(MIN(dim_store[opened_date]))<=startDate) VAR cur=CALCULATE([Net Sales],eligible) VAR py=CALCULATE([Net Sales PY],eligible) RETURN DIVIDE(cur-py,py)",
+            "formatString": "0.0%",
+            "displayFolder": "Time"
+          },
+          {
+            "name": "Customers",
+            "expression": "DISTINCTCOUNT(fact_sales[customer_id])",
+            "formatString": "#,##0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Customer Spend",
+            "expression": "DIVIDE([Net Sales],[Customers])",
+            "formatString": "$#,##0.00;($#,##0.00)",
+            "displayFolder": "Base"
+          }
+        ]
+      },
+      {
+        "name": "fact_returns",
+        "columns": [
+          {
+            "name": "return_id",
+            "dataType": "int64",
+            "sourceColumn": "return_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "return_date",
+            "dataType": "dateTime",
+            "sourceColumn": "return_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "sale_id",
+            "dataType": "int64",
+            "sourceColumn": "sale_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantity_returned",
+            "dataType": "int64",
+            "sourceColumn": "quantity_returned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "refund_amount",
+            "dataType": "decimal",
+            "sourceColumn": "refund_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_returns",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                " Source = Csv.Document(File.Contents(DataFolder & \"/fact_returns.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                " Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                " Typed = Table.TransformColumnTypes(Headers,{{\"return_id\", Int64.Type},{\"return_date\", type date},{\"sale_id\", Int64.Type},{\"store_id\", type text},{\"product_id\", type text},{\"quantity_returned\", Int64.Type},{\"refund_amount\", Currency.Type},{\"reason\", type text}},\"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "[Date]",
+            "type": "calculatedTableColumn",
+            "isKey": true,
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "[Year]",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "sourceColumn": "[Year Month]",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ADDCOLUMNS(CALENDAR(MIN(fact_sales[sale_date]),MAX(MAX(fact_sales[sale_date]),MAX(fact_returns[return_date]))), \"Year\",YEAR([Date]), \"Year Month\",FORMAT([Date],\"yyyy-MM\"))"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fact_sales_dim_date",
+        "fromTable": "fact_sales",
+        "fromColumn": "sale_date",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fact_sales_dim_product",
+        "fromTable": "fact_sales",
+        "fromColumn": "product_id",
+        "toTable": "dim_product",
+        "toColumn": "product_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fact_sales_dim_store",
+        "fromTable": "fact_sales",
+        "fromColumn": "store_id",
+        "toTable": "dim_store",
+        "toColumn": "store_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fact_returns_dim_date",
+        "fromTable": "fact_returns",
+        "fromColumn": "return_date",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fact_returns_dim_product",
+        "fromTable": "fact_returns",
+        "fromColumn": "product_id",
+        "toTable": "dim_product",
+        "toColumn": "product_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fact_returns_dim_store",
+        "fromTable": "fact_returns",
+        "fromColumn": "store_id",
+        "toTable": "dim_store",
+        "toColumn": "store_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Midwest",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_store",
+            "filterExpression": "dim_store[region] = \"Midwest\""
+          }
+        ]
+      },
+      {
+        "name": "Northeast",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_store",
+            "filterExpression": "dim_store[region] = \"Northeast\""
+          }
+        ]
+      },
+      {
+        "name": "South",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_store",
+            "filterExpression": "dim_store[region] = \"South\""
+          }
+        ]
+      },
+      {
+        "name": "West",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_store",
+            "filterExpression": "dim_store[region] = \"West\""
+          }
+        ]
+      }
+    ]
+  }
+}
